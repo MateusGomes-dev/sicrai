@@ -9,7 +9,7 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 IMG_SIZE = (224, 224)
 BATCH_SIZE = 16
 EPOCHS = 15
-DATASET_DIR = r"D:\Users\0081864\Downloads\SicraiIA\SicraiIA\dataset"
+DATASET_DIR = r"D:\Users\0081864\Downloads\SicraiIA\SicraiIA\dataset_sem_fundo"
 
 # ----------------------------
 # 1. Preparar os dados com augmentation
@@ -172,5 +172,5 @@ print(f"\nResultado no conjunto de teste -> loss: {test_loss:.4f} | acurácia: {
 # ----------------------------
 # 7. Salvar o modelo treinado
 # ----------------------------
-model.save("classificador_latinha_MobNet_3_25_epochs.keras")
+model.save("classificador_latinha_MobNet_3_sem_fundo_25_epochs.keras")
 print("Modelo salvo como classificador_latinha_MobNet_3_25_epochs.keras")
