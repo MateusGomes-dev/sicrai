@@ -2,8 +2,9 @@ from pathlib import Path
 from PIL import Image
 from rembg import remove, new_session
 
-SRC = Path(r"D:\Users\0081864\Downloads\SicraiIA\SicraiIA\dataset")
-DST = Path(r"D:\Users\0081864\Downloads\SicraiIA\SicraiIA\dataset_sem_fundo")
+SRC = Path("dataset")
+DST = Path("dataset_semfundo")
+
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 COR_FUNDO = (128, 128, 128)  # cinza neutro
 
