@@ -10,7 +10,7 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
 IMG_SIZE = (224, 224)
-MODELO = "classificador_latinha_MobNet_3_sem_fundo_25_epochs.keras"
+MODELO = "classificador_latinha_MobNet_3.keras"
 session = new_session("u2net")
 
 

@@ -15,8 +15,8 @@ IMG_SIZE = (224, 224)
 BATCH_SIZE = 16
 EPOCHS_FASE1 = 15
 EPOCHS_FASE2 = 25
-DATASET_DIR = "dataset"
-MODELO_SAIDA = "classificador_latinha_MobNet_3_com_fundo.keras"
+DATASET_DIR = r"C:\Users\mateu\Downloads\Sicrai_sf\sicrai\IA\dataset_semfundo"
+MODELO_SAIDA = "classificador_latinha_MobNet_3_sem_fundo2.keras"
 LIMIAR_SAIDA = "limiar_v3.json"
 
 # ----------------------------
@@ -40,14 +40,14 @@ train_datagen = ImageDataGenerator(
 eval_datagen = ImageDataGenerator(preprocessing_function=preprocess_input)
 
 train_generator = train_datagen.flow_from_directory(
-    f"{DATASET_DIR}/treino",
+    f"{DATASET_DIR}/train",
     target_size=IMG_SIZE,
     batch_size=BATCH_SIZE,
     class_mode="binary",
 )
 
 val_generator = eval_datagen.flow_from_directory(
-    f"{DATASET_DIR}/validacao",
+    f"{DATASET_DIR}/validation",
     target_size=IMG_SIZE,
     batch_size=BATCH_SIZE,
     class_mode="binary",
@@ -55,7 +55,7 @@ val_generator = eval_datagen.flow_from_directory(
 )
 
 test_generator = eval_datagen.flow_from_directory(
-    f"{DATASET_DIR}/teste",
+    f"{DATASET_DIR}/test",
     target_size=IMG_SIZE,
     batch_size=BATCH_SIZE,
     class_mode="binary",

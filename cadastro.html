@@ -256,6 +256,44 @@
 
     <script>
 
+        const cpfInput = document.getElementById("cpf");
+
+        // Formata o CPF enquanto o usuário digita.
+        cpfInput.addEventListener("input", () => {
+            let valor = cpfInput.value.replace(/\D/g, "").slice(0, 11);
+
+            valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+            valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+            valor = valor.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+            cpfInput.value = valor;
+        });
+
+        // Verifica os dígitos verificadores do CPF.
+        function validarCPF(cpf) {
+            if (!/^\d{11}$/.test(cpf)) return false;
+            if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+            let soma = 0;
+            for (let i = 0; i < 9; i++) {
+                soma += Number(cpf[i]) * (10 - i);
+            }
+
+            let resto = (soma * 10) % 11;
+            if (resto === 10) resto = 0;
+            if (resto !== Number(cpf[9])) return false;
+
+            soma = 0;
+            for (let i = 0; i < 10; i++) {
+                soma += Number(cpf[i]) * (11 - i);
+            }
+
+            resto = (soma * 10) % 11;
+            if (resto === 10) resto = 0;
+
+            return resto === Number(cpf[10]);
+        }
+
         document
             .getElementById("cadastroForm")
             .addEventListener("submit", async (e) => {
@@ -263,10 +301,9 @@
                 e.preventDefault();
 
                 const nome =
-                    document.getElementById("nome").value;
+                    document.getElementById("nome").value.trim();
 
-                const cpfInput = document.getElementById("cpf");
-                const cpf = cpfInput.value.replace(/\\D/g, "");
+                const cpf = cpfInput.value.replace(/\D/g, "");
 
                 const email =
                     document.getElementById("email").value.trim();
@@ -362,45 +399,6 @@
                 }, 1500);
 
             });
-
-
-        // Formata o CPF enquanto o usuário digita.
-        const cpfInput = document.getElementById("cpf");
-
-        cpfInput.addEventListener("input", () => {
-            let valor = cpfInput.value.replace(/\\D/g, "").slice(0, 11);
-
-            valor = valor.replace(/(\\d{3})(\\d)/, "$1.$2");
-            valor = valor.replace(/(\\d{3})(\\d)/, "$1.$2");
-            valor = valor.replace(/(\\d{3})(\\d{1,2})$/, "$1-$2");
-
-            cpfInput.value = valor;
-        });
-
-        // Verifica os dígitos verificadores do CPF.
-        function validarCPF(cpf) {
-            if (!/^\\d{11}$/.test(cpf)) return false;
-            if (/^(\\d)\\1{10}$/.test(cpf)) return false;
-
-            let soma = 0;
-            for (let i = 0; i < 9; i++) {
-                soma += Number(cpf[i]) * (10 - i);
-            }
-
-            let resto = (soma * 10) % 11;
-            if (resto === 10) resto = 0;
-            if (resto !== Number(cpf[9])) return false;
-
-            soma = 0;
-            for (let i = 0; i < 10; i++) {
-                soma += Number(cpf[i]) * (11 - i);
-            }
-
-            resto = (soma * 10) % 11;
-            if (resto === 10) resto = 0;
-
-            return resto === Number(cpf[10]);
-        }
 
 
         function configurarMostrarSenha(

@@ -30,8 +30,8 @@ from sklearn.metrics import (
 # ----------------------------
 IMG_SIZE = (224, 224)
 BATCH_SIZE = 16
-DATASET_DIR = r"D:\Users\0081864\Downloads\SicraiIA\SicraiIA\dataset"
-MODEL_PATH = "classificador_latinha_MobNet_3.keras"
+DATASET_DIR = r"C:\Users\mateu\Downloads\Sicrai_sf\sicrai\IA\dataset_semfundo"
+MODEL_PATH = "classificador_latinha_MobNet_3_sem_fundo_preproc_v3.keras"
 
 # Se o seu modelo foi treinado com rescale=1./255 (MobileNetV2), deixe True.
 # Se for o EfficientNetB0 (sem rescale), mude para False.
